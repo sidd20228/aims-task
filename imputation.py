@@ -1,13 +1,20 @@
 import pandas as pd
-from sklearn.impute import SimpleImputer
-# Loading dataset
+
 data = pd.read_csv('bmw.csv')
-print("Original Data:")
+
+print("Original Data")
 print(data.head())
-# Selecting only numerical columns cause we can only impute numerical data with mean wala simple imputer
-num_cols = data.select_dtypes(include=['int', 'float']).columns
-# Imputing missing values
-imputer = SimpleImputer()
-data_imputed = pd.DataFrame(imputer.fit_transform(data[num_cols]), columns=num_cols)
+
+num_cols = data.select_dtypes(include=['int64', 'float64'])
+print(f"Numeric columns:\n{num_cols.columns.tolist()}")
+
+print("\nMissing counts per column before imputation:")
+print(num_cols.isna().sum())
+
+data[num_cols.columns] = num_cols.fillna(num_cols.mean())
+
+print("\nMissing counts per column after imputation:")
+print(data[num_cols.columns].isna().sum())
+
 print("\nImputed Data:")
-print(data_imputed.head())
+print(data.head())
